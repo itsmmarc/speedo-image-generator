@@ -1,6 +1,7 @@
 import JSZip from "jszip";
 import { saveAs } from "file-saver";
 import { createVtf } from "./vtf.js";
+import { getFontName } from "./fontName.js";
 
 // MARK: Settings
 let speedoType = "frame11";
@@ -9,6 +10,8 @@ let pad = 0;
 let vtfRes = { x: 256, y: 64 };
 let square = false;
 let debug = false;
+// used in the download's file names, replaced when a font is uploaded
+let fontName = "generated";
 
 // 0-3500 has too many frames for the browser to handle larger resolutions
 const MAX_RESOLUTION_3501 = 256;
@@ -169,10 +172,15 @@ function uploadFont($input) {
 	let reader;
 
 	if ($input.files && $input.files[0]) {
+		const file = $input.files[0];
 		reader = new FileReader();
-		reader.readAsDataURL($input.files[0]);
+		reader.readAsArrayBuffer(file);
 		reader.onload = () => {
 			if (reader.result) {
+				fontName = getFontName(
+					reader.result,
+					file.name,
+				);
 				loadFont(reader.result);
 			}
 		};
@@ -180,12 +188,12 @@ function uploadFont($input) {
 }
 
 function loadFont(fontdata) {
-	const fontName = "customfont";
-	const font = new FontFace(fontName, `url(${fontdata})`);
+	const fontFamily = "customfont";
+	const font = new FontFace(fontFamily, fontdata);
 	// document.fonts.clear();
 	document.fonts.add(font);
 	font.load().then(() => {
-		const css = `.font-${fontName}{font-family: ${fontName}}`;
+		const css = `.font-${fontFamily}{font-family: ${fontFamily}}`;
 		const $style = document.createElement("style");
 		$style.innerText = css;
 		$style.setAttribute("id", "fontName");
@@ -195,7 +203,7 @@ function loadFont(fontdata) {
 
 // MARK: Download
 async function downloadVtf() {
-	const name = "generated-speedo-digits";
+	const name = fontName + "-speedo";
 	const label = $downloadBtn.innerText;
 	$downloadBtn.disabled = true;
 	$previewBtn.disabled = true;
