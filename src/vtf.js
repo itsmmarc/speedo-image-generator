@@ -4,6 +4,8 @@
 const HEADER_SIZE = 80;
 const FORMAT_NONE = 0xffffffff;
 const FORMAT_DXT5 = 15;
+const FLAG_CLAMP_S = 0x4;
+const FLAG_CLAMP_T = 0x8;
 const FLAG_NO_MIPMAPS = 0x100;
 const FLAG_NO_LOD = 0x200;
 const FLAG_EIGHT_BIT_ALPHA = 0x2000;
@@ -29,7 +31,11 @@ export function createVtf(width, height, frameCount) {
 	view.setUint16(18, height, true);
 	view.setUint32(
 		20,
-		FLAG_NO_MIPMAPS | FLAG_NO_LOD | FLAG_EIGHT_BIT_ALPHA,
+		FLAG_CLAMP_S |
+			FLAG_CLAMP_T |
+			FLAG_NO_MIPMAPS |
+			FLAG_NO_LOD |
+			FLAG_EIGHT_BIT_ALPHA,
 		true,
 	);
 	view.setUint16(24, frameCount, true);
