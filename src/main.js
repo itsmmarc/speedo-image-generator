@@ -37,6 +37,8 @@ function onSpeedoTypeUpdate() {
 
 	// only 0-9 speedos can be square
 	$square.hidden = $squareLabel.hidden = speedoType !== "frame11";
+	// padding is the space between digits, so 0-9 speedos don't use it
+	$padInput.hidden = $padLabel.hidden = speedoType === "frame11";
 
 	updateResolutionLimit();
 	updateVtfRes();
@@ -128,6 +130,7 @@ $fontSizeInput.addEventListener("change", () => {
 	onFontSizeInput();
 });
 
+const $padLabel = document.getElementById("pad-label");
 const $padInput = document.getElementById("pad-input");
 $padInput.addEventListener("change", () => {
 	onPadInput();
@@ -253,7 +256,9 @@ function generateSpeedoFrames(res) {
 
 		maxWidth = ctx.measureText(i.toString()).width;
 	}
-	maxWidth += pad;
+	if (speedoType !== "frame11") {
+		maxWidth += pad;
+	}
 
 	document.querySelectorAll("canvas").forEach((c) => c.remove());
 
