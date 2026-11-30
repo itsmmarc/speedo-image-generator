@@ -7,6 +7,7 @@ let speedoType = "frame11";
 let fontSize = 64;
 let pad = 0;
 let vtfRes = { x: 256, y: 64 };
+let square = false;
 let debug = false;
 
 // 0-3500 has too many frames for the browser to handle larger resolutions
@@ -33,6 +34,9 @@ function onSpeedoTypeUpdate() {
 			maxNumber = 9;
 			break;
 	}
+
+	// only 0-9 speedos can be square
+	$square.hidden = $squareLabel.hidden = speedoType !== "frame11";
 
 	updateResolutionLimit();
 	updateVtfRes();
@@ -67,22 +71,21 @@ function onResolutionUpdate() {
 	updateVtfRes();
 }
 
-// depends on both the speedo type and the resolution
+function onSquareUpdate() {
+	square = $square.checked;
+
+	updateVtfRes();
+}
+
+// depends on the speedo type, the resolution and the square checkbox
 function updateVtfRes() {
 	const height = parseInt($resolution.value);
 
-	switch (speedoType) {
-		case "frame11":
-			// 0-9 speedos are square
-			vtfRes = { x: height, y: height };
-			break;
-		case "frame111":
-		case "frame3501":
-			// the VTF is always 4 times as wide as it is tall
-			vtfRes = { x: height * 4, y: height };
-			break;
-		default:
-			break;
+	if (speedoType === "frame11" && square) {
+		vtfRes = { x: height, y: height };
+	} else {
+		// non-square VTFs are 4 times as wide as they are tall
+		vtfRes = { x: height * 4, y: height };
 	}
 }
 
@@ -100,6 +103,7 @@ window.onload = () => {
 	onFontSizeInput();
 	onPadInput();
 	onResolutionUpdate();
+	onSquareUpdate();
 	updateCanvasSize(vtfRes);
 	onDebugUpdate();
 };
@@ -132,6 +136,12 @@ $padInput.addEventListener("change", () => {
 const $resolution = document.getElementById("resolution-select");
 $resolution.addEventListener("change", () => {
 	onResolutionUpdate();
+});
+
+const $squareLabel = document.getElementById("square-label");
+const $square = document.getElementById("square-checkbox");
+$square.addEventListener("change", () => {
+	onSquareUpdate();
 });
 
 const $debug = document.getElementById("debug-checkbox");
