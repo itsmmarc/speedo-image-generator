@@ -255,14 +255,16 @@ function nextTask() {
 function generateSpeedoFrames(res) {
 	let result;
 
-	for (let i = 0; i < 10; i++) {
-		const canvas = document.createElement("canvas");
-		canvas.width = res.x;
-		canvas.height = res.y;
-		const ctx = canvas.getContext("2d");
-		ctx.font = `${fontSize}px customfont`;
+	// find the width of the widest digit
+	const measureCtx = document.createElement("canvas").getContext("2d");
+	measureCtx.font = `${fontSize}px customfont`;
 
-		maxWidth = ctx.measureText(i.toString()).width;
+	maxWidth = 0;
+	for (let i = 0; i < 10; i++) {
+		maxWidth = Math.max(
+			maxWidth,
+			measureCtx.measureText(i.toString()).width,
+		);
 	}
 	if (speedoType !== "frame11") {
 		maxWidth += pad;
