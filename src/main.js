@@ -35,6 +35,7 @@ function onSpeedoTypeUpdate() {
 	}
 
 	updateResolutionLimit();
+	updateVtfRes();
 }
 
 function updateResolutionLimit() {
@@ -62,8 +63,27 @@ function onResolutionUpdate() {
 	const height = parseInt($resolution.value);
 	fontSize = height;
 	$fontSizeInput.value = fontSize;
-	// the VTF is always 4 times as wide as it is tall
-	vtfRes = { x: height * 4, y: height };
+
+	updateVtfRes();
+}
+
+// depends on both the speedo type and the resolution
+function updateVtfRes() {
+	const height = parseInt($resolution.value);
+
+	switch (speedoType) {
+		case "frame11":
+			// 0-9 speedos are square
+			vtfRes = { x: height, y: height };
+			break;
+		case "frame111":
+		case "frame3501":
+			// the VTF is always 4 times as wide as it is tall
+			vtfRes = { x: height * 4, y: height };
+			break;
+		default:
+			break;
+	}
 }
 
 function updateCanvasSize(res) {
