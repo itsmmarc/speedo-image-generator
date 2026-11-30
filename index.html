@@ -10,9 +10,7 @@
 <body>
 	<!-- MARK: Body -->
 	<h1>Speedo Digit Generator</h1>
-	<p class="subheading"
-		>Upload a font to generate images for a TF2 speedo VTF</p
-	>
+	<p class="subheading">Upload a font to generate a TF2 speedo VTF</p>
 
 	<div class="form-container">
 		<label for="speedo-type-select">Speedo Type</label>
@@ -30,6 +28,18 @@
 			name="upload-font"
 		/>
 
+		<label for="resolution-select">Resolution</label>
+		<select id="resolution-select" name="resolution-select">
+			<option value="8">8</option>
+			<option value="16">16</option>
+			<option value="32">32</option>
+			<option value="64" selected>64</option>
+			<option value="128">128</option>
+			<option value="256">256</option>
+			<option value="512">512</option>
+			<option value="1024">1024</option>
+		</select>
+
 		<label for="font-size-input">Font Size </label>
 		<input
 			type="number"
@@ -45,28 +55,6 @@
 			id="pad-input"
 			name="pad-input"
 		/>
-
-		<div class="resolution-inputs-container">
-			<p>VTF Resolution</p>
-			<label for="vtf-res-x-input">x</label>
-			<input
-				type="number"
-				value="64"
-				step="16"
-				min="8"
-				id="vtf-res-x-input"
-				name="vtf-res-x-input"
-			/>
-			<label for="vtf-res-y-input">y</label>
-			<input
-				type="number"
-				value="64"
-				step="16"
-				min="8"
-				id="vtf-res-y-input"
-				name="vtf-res-y-input"
-			/>
-		</div>
 
 		<label for="debug-checkbox">Debug</label>
 		<input
